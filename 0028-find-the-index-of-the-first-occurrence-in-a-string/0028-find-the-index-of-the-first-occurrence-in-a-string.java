@@ -1,14 +1,16 @@
 class Solution {
     public int strStr(String haystack, String needle) {
-        if (needle.length() == 0) return 0;
-        for (int i = 0; i <= haystack.length() - needle.length(); i++) {
-            int j = 0;
-            while (j < needle.length() &&
-                   haystack.charAt(i + j) == needle.charAt(j)) {
-                j++;
+        int needle_pointer=0;
+        for(int i=0;i<haystack.length();i++){
+            if (haystack.charAt(i)==needle.charAt(needle_pointer)){
+                needle_pointer++;
             }
-            if (j == needle.length()) {
-                return i;
+            else{
+                i=i-needle_pointer;
+                needle_pointer=0;
+            }
+            if(needle_pointer==needle.length()){
+                return (i-needle.length()+1);
             }
         }
         return -1;
