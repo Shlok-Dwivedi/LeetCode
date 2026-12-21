@@ -14,7 +14,7 @@ class Solution {
             return head;
         }
 
-        // 1. Find the length and the last node (tail)
+        // Find the length and the last node
         ListNode tail = head;
         int length = 1;
         while (tail.next != null) {
@@ -22,22 +22,22 @@ class Solution {
             length++;
         }
 
-        // 2. Optimize k for cases where k >= length
+        // Optimize k for cases where k >= length
         k = k % length;
         if (k == 0) {
             return head;
         }
 
-        // 3. Form a circle by connecting tail to head
+        // Form a circle by connecting tail to head
         tail.next = head;
 
-        // 4. Move (length - k - 1) steps to find the new tail
+        // Move (length - k - 1) steps to find the new tail
         ListNode newTail = head;
         for (int i = 0; i < length - k - 1; i++) {
             newTail = newTail.next;
         }
 
-        // 5. Break the circle and return the new head
+        // Break the circle and return the new head
         ListNode newHead = newTail.next;
         newTail.next = null;
 
