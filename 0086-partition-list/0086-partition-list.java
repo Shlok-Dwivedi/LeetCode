@@ -10,23 +10,28 @@
  */
 class Solution {
     public ListNode partition(ListNode head, int x) {
-        ListNode smallHead = new ListNode(0);
-        ListNode largeHead = new ListNode(0);
-        ListNode small = smallHead;
-        ListNode large = largeHead;
-        while(head != null){
-            if(head.val < x){
-                small.next = head;
-                small = small.next;
+        ListNode beforeHead = new ListNode(0);
+        ListNode afterHead = new ListNode(0);
+
+        ListNode before = beforeHead;
+        ListNode after = afterHead;
+
+        ListNode curr = head;
+        while (curr != null) {
+            if (curr.val < x) {
+                before.next = curr;
+                before = curr;
+            } else {
+                after.next = curr;
+                after = curr;
             }
-            else{
-                large.next = head;
-                large = large.next;
-            }
-            head = head.next;
+            curr = curr.next;
         }
-        large.next = null;
-        small.next = largeHead.next;
-        return smallHead.next;
+
+        after.next = null;
+
+        before.next = afterHead.next;
+
+        return beforeHead.next;
     }
 }
