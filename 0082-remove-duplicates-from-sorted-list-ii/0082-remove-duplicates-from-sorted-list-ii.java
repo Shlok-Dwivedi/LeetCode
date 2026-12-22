@@ -1,30 +1,22 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        ListNode dummy = new ListNode(0);
-        dummy.next = head;
+        ListNode dummy = new ListNode(0, head);
         ListNode prev = dummy;
-        while (head != null) {
-            if (head.next != null && head.val == head.next.val) {
-                int dup = head.val;
-                while (head != null && head.val == dup) {
-                    head = head.next;
+        ListNode curr = head;
+
+        while (curr != null) {
+            if (curr.next != null && curr.val == curr.next.val) {
+                int dupVal = curr.val;
+                while (curr != null && curr.val == dupVal) {
+                    curr = curr.next;
                 }
-                prev.next = head;
+                prev.next = curr;
             } else {
-                prev = head;
-                head = head.next;
+                prev = curr;
+                curr = curr.next;
             }
         }
+
         return dummy.next;
     }
 }
